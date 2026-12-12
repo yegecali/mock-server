@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/orders/{orderId}/pay",
+      "when": {
+        "path": { "orderId": "123" },
+        "query": { "simulate": "true" },
+        "headers": {
+          "x-api-key": "secreta123",
+          "x-client": "mobile-app"
+        },
+        "body": {
+          "method": "credit_card",
+          "card.brand": "visa"
+        }
+      },
+      "status": 200,
+      "delay_ms": 0,
+      "response": { "message": "pago simulado con tarjeta visa" }
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{orderId}/pay",
+      "status": 200,
+      "delay_ms": 0,
+      "response": { "message": "pago procesado" }
+    }
+  ]
+}

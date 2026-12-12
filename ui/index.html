@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock Server UI</title>
+<link rel="stylesheet" href="/_ui/assets/bootstrap/css/bootstrap.min.css" />
+<link rel="stylesheet" href="/_ui/assets/style.css" />
+</head>
+<body class="d-flex flex-column vh-100">
+
+<nav class="navbar navbar-expand bg-body-tertiary border-bottom px-3 flex-shrink-0">
+  <span class="navbar-brand mb-0">🧪 Mock Server</span>
+  <ul class="nav nav-pills ms-3" id="mainTabs">
+    <li class="nav-item">
+      <button class="nav-link active" id="tabEditor">Mocks</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" id="tabLogs">Logs</button>
+    </li>
+  </ul>
+</nav>
+
+<div class="flex-grow-1 d-flex overflow-hidden">
+
+  <div id="viewEditor" class="view d-flex flex-grow-1 overflow-hidden">
+    <div class="sidebar bg-body-tertiary border-end p-2 overflow-auto flex-shrink-0">
+      <button class="btn btn-primary w-100 mb-2" id="newFileBtn">+ Nuevo archivo</button>
+      <div class="list-group list-group-flush" id="fileList"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column p-3 overflow-hidden">
+      <div id="emptyState" class="text-body-secondary text-center mt-5">
+        Selecciona un archivo a la izquierda o crea uno nuevo.
+      </div>
+
+      <div id="editorContent" class="d-none flex-grow-1 flex-column overflow-hidden">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <h2 class="h6 mb-0 flex-grow-1 font-monospace" id="currentFilename">-</h2>
+          <button class="btn btn-outline-secondary btn-sm" id="addRouteBtn">+ Agregar ruta</button>
+          <button class="btn btn-primary btn-sm" id="saveBtn">Guardar</button>
+          <button class="btn btn-outline-danger btn-sm" id="deleteFileBtn">Eliminar archivo</button>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-2" id="routeChips"></div>
+
+        <div class="alert alert-danger py-2 px-3 d-none" id="errorBox"></div>
+
+        <textarea id="jsonEditor" class="form-control flex-grow-1 font-monospace json-editor" spellcheck="false"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewLogs" class="view logs-view d-none flex-column flex-grow-1 p-3 overflow-hidden">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <span class="live-dot"></span>
+      <h2 class="h6 mb-0 flex-grow-1">Tráfico en vivo</h2>
+      <button class="btn btn-outline-secondary btn-sm" id="clearLogsBtn">Limpiar</button>
+    </div>
+    <div class="table-responsive border rounded flex-grow-1">
+      <table class="table table-sm table-hover mb-0 font-monospace small">
+        <thead class="table-dark sticky-top">
+          <tr><th>Hora</th><th>Método</th><th>Path</th><th>Status</th><th>Mock usado</th></tr>
+        </thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Drawer (Bootstrap 6): panel para probar mocks. Requiere <dialog>, no <div>:
+     el componente Drawer de esta versión usa dialog.showModal() internamente. -->
+<dialog class="drawer drawer-end" id="testerOverlay" style="width: 420px;">
+  <div class="drawer-header border-bottom">
+    <h5 class="drawer-title">Probar mock</h5>
+    <button type="button" class="btn-close" id="testerCloseBtn"></button>
+  </div>
+  <div class="drawer-body d-flex flex-column">
+
+    <div class="input-group mb-2">
+      <select id="testerMethod" class="form-select flex-grow-0" style="width: 100px;">
+        <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
+      </select>
+      <input id="testerPath" class="form-control font-monospace" placeholder="/users/{id}" />
+    </div>
+    <div class="form-text mb-3">Reemplaza los <code>{param}</code> del path por un valor real antes de enviar.</div>
+
+    <label class="form-label small text-uppercase text-body-secondary mb-1">Query params (uno por línea, <code>clave=valor</code>)</label>
+    <textarea id="testerQuery" class="form-control font-monospace mb-3" rows="2" placeholder="role=admin"></textarea>
+
+    <label class="form-label small text-uppercase text-body-secondary mb-1">Headers (uno por línea, <code>Clave: valor</code>)</label>
+    <textarea id="testerHeaders" class="form-control font-monospace mb-3" rows="2" placeholder="x-api-key: secreta123"></textarea>
+
+    <label class="form-label small text-uppercase text-body-secondary mb-1">Body (JSON, solo para POST/PUT/PATCH)</label>
+    <textarea id="testerBody" class="form-control font-monospace mb-3" rows="3" placeholder='{"status": "active"}'></textarea>
+
+    <button class="btn btn-primary" id="testerSendBtn">▶ Enviar request</button>
+
+    <div class="mt-3 d-none" id="testerResult">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <strong>Respuesta:</strong>
+        <span id="testerResultStatus" class="fw-bold"></span>
+        <span id="testerResultTime" class="text-body-secondary small"></span>
+      </div>
+      <pre class="bg-body-tertiary border rounded p-2 small" id="testerResultBody" style="max-height: 260px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;"></pre>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="/_ui/assets/app.js"></script>
+</body>
+</html>

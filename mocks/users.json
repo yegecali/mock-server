@@ -1,0 +1,60 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/users",
+      "when": {
+        "query": { "role": "admin" }
+      },
+      "status": 200,
+      "delay_ms": 0,
+      "response": [
+        { "id": 1, "name": "Ana", "role": "admin" }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/users",
+      "status": 200,
+      "delay_ms": 0,
+      "response": [
+        { "id": 1, "name": "Ana" },
+        { "id": 2, "name": "Luis" }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/users/{id}",
+      "when": {
+        "headers": { "x-api-key": "secreta123" }
+      },
+      "status": 200,
+      "delay_ms": 0,
+      "response": { "id": "{id}", "name": "Ana", "detalle": "acceso privilegiado" }
+    },
+    {
+      "method": "GET",
+      "path": "/users/{id}",
+      "status": 200,
+      "delay_ms": 0,
+      "response": { "id": "{id}", "name": "Ana" }
+    },
+    {
+      "method": "POST",
+      "path": "/users",
+      "when": {
+        "body": { "status": "active" }
+      },
+      "status": 201,
+      "delay_ms": 0,
+      "response": { "message": "usuario creado y activo" }
+    },
+    {
+      "method": "POST",
+      "path": "/users",
+      "status": 201,
+      "delay_ms": 0,
+      "response": { "message": "usuario creado" }
+    }
+  ]
+}

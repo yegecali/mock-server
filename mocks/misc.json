@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "delay_ms": 0,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/ping",
+      "status": 200,
+      "delay_ms": 0,
+      "response": {
+        "pong": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/nueva-ruta",
+      "status": 200,
+      "delay_ms": 0,
+      "response": {
+        "ok": true
+      }
+    }
+  ]
+}

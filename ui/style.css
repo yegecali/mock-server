@@ -1,0 +1,50 @@
+/* Acento propio sobre el tema oscuro de Bootstrap */
+:root,
+[data-bs-theme="dark"] {
+  --bs-primary: #7c5cff;
+  --bs-primary-rgb: 124, 92, 255;
+  --get: #5ce0c6;
+  --post: #f5c96b;
+  --put: #6bb3f5;
+  --delete: #f56b6b;
+  --patch: #c96bf5;
+}
+
+.sidebar { width: 280px; }
+
+.view { overflow: hidden; }
+
+/* --- badges de método HTTP (no vienen en Bootstrap) --- */
+.method-badge { font-weight: 700; }
+.method-GET { background: var(--get); color: #0a2a26; }
+.method-POST { background: var(--post); color: #2a2109; }
+.method-PUT { background: var(--put); color: #0a1f33; }
+.method-DELETE { background: var(--delete); color: #330909; }
+.method-PATCH { background: var(--patch); color: #2a0933; }
+
+/* --- editor JSON: textarea grande y monoespaciada --- */
+.json-editor {
+  min-height: 0;
+  background: #15151f;
+  color: #d8e0ff;
+  resize: none;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.json-editor:focus {
+  background: #15151f;
+  color: #d8e0ff;
+}
+
+/* --- punto "en vivo" animado en la pestaña de logs --- */
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bs-success);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.route-chip { cursor: pointer; }

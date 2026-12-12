@@ -1,0 +1,26 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/product/{productId}/details",
+      "status": 200,
+      "delay_ms": 0,
+      "cases": [
+        {
+          "when": { "path": { "productId": "a1b2c3d4-0000-0000-0000-000000000000" } },
+          "response": { "id": "{productId}", "name": "Producto agotado", "stock": 0 }
+        },
+        {
+          "when": { "path": { "productId": "b2c3d4e5-0000-0000-0000-000000000000" } },
+          "response": { "id": "{productId}", "name": "Producto descontinuado", "stock": -1 }
+        },
+        {
+          "when": { "path": { "productId": "c3d4e5f6-0000-0000-0000-000000000000" } },
+          "status": 500,
+          "response": { "error": "error simulado al consultar este producto" }
+        }
+      ],
+      "response": { "id": "{productId}", "name": "Producto genérico", "stock": 42 }
+    }
+  ]
+}
